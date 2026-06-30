@@ -1,2 +1,14 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# 1. Ignorar la carpeta oculta de metadatos completa
+.pbi/
+
+# 2. Ignorar los archivos binarios compilados
+*.pbix
+
+# 3. Ignorar estrictamente los datos locales (Seguridad de la información)
+*.csv
+*.xlsx
+*.txt
+*.json
