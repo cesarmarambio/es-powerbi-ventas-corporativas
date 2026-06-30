@@ -20,35 +20,37 @@ Este proyecto trasciende el uso de un simple archivo .pbix, adoptando las mejore
 ## Esquema de Datos y Tipos
 El modelo semántico espera la siguiente estructura de archivos planos como origen de datos. Es vital respetar los tipos de datos indicados para no quebrar las relaciones del modelo:
 
-* **di_producto.csv:** * `product_id` (Entero)
-  * `product_name` (Texto)
-  * `product_cat` (Texto)
-  * `short_name` (Texto)
-
-* **di_vendedor.csv:** * `seller_id` (Entero)
-  * `seller_name` (Texto)
-
-* **di_ciudad.csv:** * `city_id` (Entero)
+* **di_ciudad.csv:** * `ciudad_id` (Entero)
   * `region_id` (Entero)
-  * `city_name` (Texto)
+  * `ciudad nombre` (Texto)
+
+* **di_cliente.csv:** * `cliente_id` (Texto)
+  * `cliente_rut` (Texto)
+  * `cliente_dv` (Texto)
+  * `razon_social` (Texto)
+  * `nombre_corto` (Texto)
+  * `rubro` (Texto)
+
+* **di_producto.csv:** * `producto_id` (Entero)
+  * `producto_cat` (Texto)
+  * `producto_nombre` (Texto)
+  * `nombre_corto` (Texto)
 
 * **di_region.csv:** * `region_id` (Entero)
-  * `region_sort` (Entero)
-  * `region_name` (Texto)
-  * `short_name` (Texto)
+  * `region_orden` (Entero)
+  * `region_nombre` (Texto)
 
-* **di_cliente.csv:** * `client_id` (Entero)
-  * `client_name` (Texto)
-  * `client_segment` (Texto)
+* **di_vendedor.csv:** * `vendedor_id` (Entero)
+  * `vendedor_nombre` (Texto)
 
-* **fa_ventas.csv:** * `city_id` (Entero)
-  * `client_id` (Entero)
-  * `fecha_id` (Fecha)
-  * `product_id` (Entero)
-  * `sale_amount` (Decimal)
-  * `sale_quantity` (Entero)
-  * `sell_id` (Entero)
-  * `seller_id` (Entero)
+* **fa_ventas.csv:** * `vendedor_id` (Entero)
+  * `venta_id` (Entero)
+  * `cliente_id` (Texto)
+  * `ciudad_id` (Entero)
+  * `venta_monto` (Decimal)
+  * `fecha` (Fecha)
+  * `producto_id` (Entero)
+  * `venta_cantidad` (Entero)
 
 *Nota: La dimensión di_tiempo es calculada internamente en DAX y no requiere origen externo.*
 
