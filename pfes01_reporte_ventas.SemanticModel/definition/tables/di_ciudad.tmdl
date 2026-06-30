@@ -1,0 +1,43 @@
+table di_ciudad
+	lineageTag: a4a971c2-4576-44de-a7cd-44ed408ab7fc
+
+	column ciudad_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d14c191-d663-40d2-b87a-b93df5e786af
+		summarizeBy: none
+		sourceColumn: ciudad_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e68d77d0-4b15-44de-a02c-09dc4608cd75
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ciudad nombre'
+		dataType: string
+		lineageTag: 40f85f68-77b3-4be3-866c-8af43fff3018
+		summarizeBy: none
+		sourceColumn: ciudad nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition di_ciudad = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CSV_DIR & "di_ciudad.csv"),[Delimiter=";", Columns=3, Encoding=1252]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ciudad_id", Int64.Type}, {"region_id", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,29 @@
+relationship AutoDetected_3878d23d-0dbd-4bd8-89bb-6f5b50348b33
+	fromColumn: fa_ventas.cliente_id
+	toColumn: di_cliente.cliente_id
+
+relationship AutoDetected_b0556658-bfb2-4872-9c57-7190fabc2a5b
+	fromColumn: fa_ventas.ciudad_id
+	toColumn: di_ciudad.ciudad_id
+
+relationship AutoDetected_f35b65dd-ad42-4b40-8313-7d9662ccfccb
+	fromColumn: di_ciudad.region_id
+	toColumn: di_region.region_id
+
+relationship AutoDetected_384f5155-06f0-45be-af9c-22bb92a1946c
+	fromColumn: fa_ventas.vendedor_id
+	toColumn: di_vendedor.vendedor_id
+
+relationship AutoDetected_7b184090-17b2-48f0-995d-0093cd1547d8
+	fromColumn: fa_ventas.producto_id
+	toColumn: di_producto.producto_id
+
+relationship 2df2d126-cb5f-40bf-9d30-b921d6b3b01f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: di_tiempo.fecha
+	toColumn: LocalDateTable_e36e8081-cc90-4afd-a7d0-bfbfcb54ffc9.Date
+
+relationship 94f85fc0-8e4f-7a0c-61b4-7f098d24f051
+	fromColumn: fa_ventas.fecha
+	toColumn: di_tiempo.fecha
+

@@ -1,0 +1,89 @@
+table fa_ventas
+	lineageTag: 298e07c7-a00c-47b0-af04-66466e1153e4
+
+	column vendedor_id
+		dataType: string
+		lineageTag: 9e9440f4-62f7-4abb-aa39-11031cc1525d
+		summarizeBy: none
+		sourceColumn: vendedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column venta_id
+		dataType: string
+		lineageTag: d35cb5bd-08a0-431b-807d-8a89a3dca0a1
+		summarizeBy: none
+		sourceColumn: venta_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 31c43a4d-a47d-4d69-afcb-d079803d1eb0
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 760acb11-5a05-4710-91a8-383cc0b3b19c
+		summarizeBy: none
+		sourceColumn: ciudad_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column venta_monto
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bedd378-5b62-4d50-8869-c64aa38674e8
+		summarizeBy: sum
+		sourceColumn: venta_monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de238f4-06c7-43ed-bf95-f4812ae3dd0f
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column venta_cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 54ab8852-abf4-4b4f-9911-6cbdd042e749
+		summarizeBy: sum
+		sourceColumn: venta_cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 837eaf50-0f48-400f-b46e-6382506d87aa
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fa_ventas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CSV_DIR & "fa_ventas.csv"), [Delimiter = ";", Columns = 8, Encoding = 1252]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"cliente_id", Int64.Type}, {"venta_monto", Int64.Type}, {"ciudad_id", Int64.Type}, {"producto_id", Int64.Type}, {"venta_cantidad", Int64.Type}, {"fecha", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

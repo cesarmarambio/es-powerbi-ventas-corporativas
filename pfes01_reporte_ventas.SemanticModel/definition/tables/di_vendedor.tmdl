@@ -1,0 +1,34 @@
+table di_vendedor
+	lineageTag: 836f8927-0613-41bc-9cc7-7de177266c36
+
+	column vendedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fefbf14-772b-48b3-821d-fb3f64d26f88
+		summarizeBy: none
+		sourceColumn: vendedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendedor_nombre
+		dataType: string
+		lineageTag: eae0d9d0-8587-4d7c-90ee-8abf9552970c
+		summarizeBy: none
+		sourceColumn: vendedor_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition di_vendedor = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CSV_DIR & "di_vendedor.csv"), [Delimiter = ";", Columns = 2, Encoding = 1252]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"vendedor_id", Int64.Type}, {"vendedor_nombre", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

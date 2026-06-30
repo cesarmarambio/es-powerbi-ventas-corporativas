@@ -1,0 +1,8 @@
+/// CSV_DIR
+expression CSV_DIR = "\reporte_ventas\" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 9865090a-4923-4fa1-9eb0-d6ff1d207e9f
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,50 @@
+table di_producto
+	lineageTag: 9a6904b9-66cc-43ae-8c0d-0dfde1190f8f
+
+	column producto_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ef382cb2-ebd9-463a-9507-99d608956a2b
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto_nombre
+		dataType: string
+		lineageTag: aa85636a-887a-47d6-8a49-121479857b67
+		summarizeBy: none
+		sourceColumn: producto_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto_cat
+		dataType: string
+		lineageTag: 95caa7f0-6c82-4a87-8089-8536027d7638
+		summarizeBy: none
+		sourceColumn: producto_cat
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_corto
+		dataType: string
+		lineageTag: ea65c0fb-4502-41ad-89d2-d949984a8c17
+		summarizeBy: none
+		sourceColumn: nombre_corto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition di_producto = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CSV_DIR & "di_producto.csv"),[Delimiter=";", Columns=4, Encoding=65001]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"producto_id", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

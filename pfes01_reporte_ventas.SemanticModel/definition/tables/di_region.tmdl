@@ -1,0 +1,52 @@
+table di_region
+	lineageTag: 4e8927f1-30c6-4aa8-a739-5aa8af69da33
+
+	column region_id
+		dataType: string
+		lineageTag: 56b4b98d-03a4-41a8-aa63-8b1a94024212
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_orden
+		dataType: string
+		lineageTag: c6f1d9f1-f1c8-47c9-8552-536f4aa27c5c
+		summarizeBy: none
+		sourceColumn: region_orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_nombre
+		dataType: string
+		lineageTag: 5ec7e597-0461-4bc1-91d9-4a32d61a3d6f
+		summarizeBy: none
+		sourceColumn: region_nombre
+		sortByColumn: region_orden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_corto
+		dataType: string
+		lineageTag: a4f00081-c691-45e9-9ea1-0e002d085adc
+		summarizeBy: none
+		sourceColumn: nombre_corto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition di_region = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CSV_DIR & "di_region.csv"), [Delimiter = ";", Columns = 3, Encoding = 1252]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Promoted Headers", "nombre_corto", each Text.AfterDelimiter([region_nombre], " "), type text)
+				in
+				    #"Inserted Text After Delimiter"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

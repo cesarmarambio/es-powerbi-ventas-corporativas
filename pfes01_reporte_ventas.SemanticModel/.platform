@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "pfes01_reporte_ventas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f202a6c-6475-4052-9709-cb94fe0c7629"
+  }
+}

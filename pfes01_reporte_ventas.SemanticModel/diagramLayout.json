@@ -1,0 +1,125 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1298.25,
+            "y": 767.5
+          },
+          "nodeIndex": "Calculation group",
+          "nodeLineageTag": "dff996c6-fa5e-488d-be19-c1cb91bc3cfe",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 461.35550764216168,
+            "y": 562.1736727936883
+          },
+          "nodeIndex": "di_cliente",
+          "nodeLineageTag": "1ae15adb-341b-4e2e-adb1-05005af93349",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 639.19999172040548,
+            "y": 176.96302832538797
+          },
+          "nodeIndex": "fa_ventas",
+          "size": {
+            "height": 301.25,
+            "width": 294
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 188.35550764216168,
+            "y": 231.25
+          },
+          "nodeIndex": "di_ciudad",
+          "nodeLineageTag": "a4a971c2-4576-44de-a7cd-44ed408ab7fc",
+          "size": {
+            "height": 170.75,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 919.5,
+            "y": 567.46183639684409
+          },
+          "nodeIndex": "di_vendedor",
+          "nodeLineageTag": "836f8927-0613-41bc-9cc7-7de177266c36",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 28.75,
+            "y": 523.75
+          },
+          "nodeIndex": "di_region",
+          "nodeLineageTag": "4e8927f1-30c6-4aa8-a739-5aa8af69da33",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 283.25,
+            "y": 0
+          },
+          "nodeIndex": "di_producto",
+          "nodeLineageTag": "9a6904b9-66cc-43ae-8c0d-0dfde1190f8f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1147.25,
+            "y": 96.5
+          },
+          "nodeIndex": "di_tiempo",
+          "nodeLineageTag": "c150243b-6a74-47af-b015-91ee7ab2e16c",
+          "size": {
+            "height": 297.5,
+            "width": 234
+          },
+          "zIndex": 8
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

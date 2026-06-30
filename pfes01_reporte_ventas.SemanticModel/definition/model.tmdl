@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-CL
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["di_ciudad","di_cliente","di_region","fa_ventas","di_vendedor","di_producto","CSV_DIR"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["CalcGroup","DevMode"]
+
+ref table di_ciudad
+ref table di_cliente
+ref table di_region
+ref table fa_ventas
+ref table 'Calculation group'
+ref table DateTableTemplate_322c7948-c218-4b83-b269-428116f2153c
+ref table di_vendedor
+ref table di_producto
+ref table di_tiempo
+ref table LocalDateTable_e36e8081-cc90-4afd-a7d0-bfbfcb54ffc9
+
+ref cultureInfo en-US
+

@@ -1,0 +1,98 @@
+table di_tiempo
+	lineageTag: c150243b-6a74-47af-b015-91ee7ab2e16c
+
+	column fecha
+		formatString: General Date
+		lineageTag: 1c620b0a-7a24-4cde-b35c-f02de3a20b48
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [fecha]
+
+		variation Variation
+			isDefault
+			relationship: 2df2d126-cb5f-40bf-9d30-b921d6b3b01f
+			defaultHierarchy: LocalDateTable_e36e8081-cc90-4afd-a7d0-bfbfcb54ffc9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		lineageTag: 789fd02c-f124-4c6f-a1a6-9d2e612385ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [periodo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column annio
+		lineageTag: d9e5ad26-4ee5-4db1-a3fb-9ad9dd77a80c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [annio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		formatString: 0
+		lineageTag: b71508a3-ae78-490c-945b-9e27a5fa31ae
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		lineageTag: 1f27b5b6-025f-4474-8049-ab59e8ef5b24
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_id
+		lineageTag: 3e9665f4-84fb-4086-904f-a693a00bc78e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [fecha_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Largo'
+		lineageTag: 2c615857-51b5-40d1-b0c8-0db34b7cd2d4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes Largo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Corto'
+		lineageTag: ce1378ca-7cf3-4b86-9137-0016a3b9a584
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes Corto]
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition di_tiempo = calculated
+		mode: import
+		source = ```
+				
+				VAR FechaInicio = DATE(2020, 1, 1)
+				VAR FechaFin = DATE(2025, 12, 31) 
+				
+				RETURN
+				SELECTCOLUMNS (
+				    CALENDAR(FechaInicio, FechaFin),
+				    "fecha", [Date],
+				    "periodo", FORMAT([Date], "YYYYMM"),
+				    "annio", FORMAT([Date], "YYYY"),
+				    "mes", MONTH([Date]),
+				    "dia", FORMAT([Date], "d"),
+				    "Mes Largo", FORMAT([Date], "mmmm", "es-ES"),
+				    "fecha_id", FORMAT([Date], "YYYYMMDD"),
+				    "Mes Corto", FORMAT([Date], "mmm", "es-ES")
+				)
+				```
+
+	annotation PBI_Id = eab0db102f5543b69ddbc94b230c493e
+

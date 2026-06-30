@@ -1,0 +1,56 @@
+table di_cliente
+	lineageTag: 1ae15adb-341b-4e2e-adb1-05005af93349
+
+	column cliente_id
+		dataType: string
+		lineageTag: 5fb618f2-5bdb-43f7-9538-6639bfb41dfa
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_rut
+		dataType: string
+		lineageTag: 68136d83-a875-4e98-b85c-e7f5809e5cd2
+		summarizeBy: none
+		sourceColumn: cliente_rut
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_dv
+		dataType: string
+		lineageTag: b09fdf91-8495-4725-9dcf-d79483c32df4
+		summarizeBy: none
+		sourceColumn: cliente_dv
+
+		annotation SummarizationSetBy = Automatic
+
+	column razon_social
+		dataType: string
+		lineageTag: 3838861b-99ac-4d20-a174-1f934b2d1bfc
+		summarizeBy: none
+		sourceColumn: razon_social
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_corto
+		dataType: string
+		lineageTag: de620ade-af2a-4ea6-a0a6-b6810533f7a0
+		summarizeBy: none
+		sourceColumn: nombre_corto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition di_cliente = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CSV_DIR & "di_cliente.csv"),[Delimiter=";", Columns=5, Encoding=65001]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+				in
+				    #"Promoted Headers"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
